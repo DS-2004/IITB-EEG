@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EEG Emotion Recognition Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .api-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .endpoint {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        
+        .status {
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 EEG Emotion Recognition API</h1>
+        <p class="subtitle">Backend Server Running Successfully</p>
+        
+        <div class="status">✅ Server is running and ready to accept requests</div>
+        
+        <div class="api-info">
+            <h2>Available API Endpoints:</h2>
+            
+            <div class="endpoint">
+                <strong>GET</strong> /api/data-types<br>
+                <em>Get available data types and features</em>
+            </div>
+            
+            <div class="endpoint">
+                <strong>POST</strong> /api/load-data<br>
+                <em>Load specific dataset (eeg, gsr, eye, etc.)</em>
+            </div>
+            
+            <div class="endpoint">
+                <strong>POST</strong> /api/predict-emotion<br>
+                <em>Get emotion prediction from features</em>
+            </div>
+            
+            <div class="endpoint">
+                <strong>GET</strong> /api/data-stats/&lt;data_type&gt;<br>
+                <em>Get statistics for loaded data</em>
+            </div>
+            
+            <div class="endpoint">
+                <strong>POST</strong> /api/visualization-data<br>
+                <em>Get data formatted for charts</em>
+            </div>
+        </div>
+        
+        <div>
+            <h2>Next Steps:</h2>
+            <ul>
+                <li>Your React frontend should make requests to: <code>http://localhost:5000/api/</code></li>
+                <li>Test the API using Postman or curl commands</li>
+                <li>Make sure CORS is enabled for your React app's origin</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Simple test to check if API is responding
+        async function testAPI() {
+            try {
+                const response = await fetch('/api/data-types');
+                if (response.ok) {
+                    console.log('✅ API is responding correctly');
+                }
+            } catch (error) {
+                console.log('❌ API test failed:', error);
+            }
+        }
+        
+        // Test the API when page loads
+        testAPI();
+    </script>
+</body>
+</html>
